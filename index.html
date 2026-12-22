@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free design files</title>
+<meta name="description" content="Free print files, sticker sheets and apps from my YouTube Shorts.">
+<meta name="theme-color" content="#d9601c">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d9601c'/%3E%3Cpath d='M16 8v12m-5-5 5 5 5-5M10 24h12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+  <h1 id="title">Free design files</h1>
+  <p class="intro" id="intro"></p>
+  <div id="projects"><p class="status">Loading the files…</p></div>
+  <footer>Files are stored on GitHub.</footer>
+</main>
+<script src="site.js"></script>
+<script>
+(async function () {
+  const box = document.getElementById('projects');
+  let config;
+  try { config = await loadProjects(); } catch (e) { box.textContent = 'The list of files could not be loaded. Please reload the page.'; return; }
+  document.getElementById('title').textContent = config.site.title; document.title = config.site.title;
+  document.getElementById('intro').textContent = config.site.intro;
+  box.textContent = '';
+
+  // A link straight to a project, such as …/#ball-mouse, puts that project first.
+  const first = location.hash.slice(1);
+  const list = config.projects.slice().sort((a, b) => (b.id === first) - (a.id === first));
+
+  for (const p of list) {
+    const files = el('div');
+    const card = el('section', { class: 'project', id: p.id },
+      p.image ? el('img', { src: p.image, alt: p.title, loading: 'lazy', width: 720, height: 450 }) : null,
+      el('div', { class: 'body' },
+        el('h2', { text: p.title }),
+        el('p', { class: 'summary', text: p.summary }),
+        files,
+        p.later ? el('p', { class: 'later', text: p.later }) : null,
+        p.steps && p.steps.length ? el('details', null, el('summary', { text: 'How to make it' }), el('ol', null, ...p.steps.map(s => el('li', { text: s })))) : null));
+    box.append(card);
+
+    const buttons = p.files.map(f => {
+      const b = el('span', { class: 'btn off', text: '…' });
+      files.append(el('div', { class: 'file' }, el('div', { class: 'info' }, el('div', { class: 'name', text: f.label }), el('div', { class: 'note', text: f.note })), b));
+      return [f, b];
+    });
+    loadRelease(p.repo, p.tag).then(r => {
+      for (const [f, b] of buttons) {
+        const a = r.assets && r.assets[f.name];
+        if (!a) { b.textContent = 'Coming soon'; continue; }
+        const link = el('a', { class: 'btn', href: a.url, download: f.name, rel: 'noopener', 'aria-label': 'Download ' + f.label + ', ' + size(a.size) },
+                        'Download', el('small', { text: size(a.size) }));
+        b.replaceWith(link);
+      }
+    }).catch(() => {
+      // GitHub's API is down or limiting this visitor: the files can still be downloaded from the release's fixed address.
+      for (const [f, b] of buttons) {
+        b.replaceWith(el('a', { class: 'btn', href: 'https://github.com/' + p.repo + '/releases/download/' + encodeURIComponent(p.tag) + '/' + encodeURIComponent(f.name), rel: 'noopener', text: 'Download' }));
+      }
+    });
+  }
+  if (first) { const t = document.getElementById(first); if (t) t.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>
