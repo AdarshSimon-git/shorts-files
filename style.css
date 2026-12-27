@@ -1,10 +1,10 @@
 :root {
   --bg: #f6f4f1; --card: #ffffff; --text: #1c1b1a; --muted: #6b6560; --line: #e4dfd9;
-  --accent: #d9601c; --accent-text: #ffffff; --soft: #fbeee5; --radius: 16px;
+  --accent: #14532d; --accent-text: #ffffff; --soft: #e6f4ec; --green: #1f9d55; --radius: 16px;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #131517; --card: #1c1f22; --text: #eceae7; --muted: #a09a93; --line: #2c3034; --soft: #2a211b; --accent: #ec7a36; --accent-text: #1a0f08; }
+  :root { --bg: #131517; --card: #1c1f22; --text: #eceae7; --muted: #a09a93; --line: #2c3034; --soft: #16291d; --accent: #2bb866; --accent-text: #06170c; --green: #2bb866; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -19,7 +19,12 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; }
 h3 { font-size: 15px; margin: 18px 0 6px; color: var(--muted); font-weight: 600; }
 p { margin: 0 0 12px; }
 .intro { color: var(--muted); margin-bottom: 24px; }
-a { color: var(--accent); }
+a { color: var(--green); }
+.brand { text-align: center; margin: 4px 0 4px; }
+.brand img { height: 132px; width: auto; display: inline-block; }
+@media (prefers-color-scheme: dark) { .brand img { background: #fff; border-radius: 14px; padding: 6px 10px; } }
+h1 { text-align: center; }
+.intro { text-align: center; }
 
 .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 20px; overflow: hidden; }
 .gallery { background: #15181c; }
@@ -30,7 +35,7 @@ a { color: var(--accent); }
 .dots { display: flex; justify-content: center; gap: 2px; padding: 2px 0 0; }
 .dots button { width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .dots button::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #5d646b; }
-.dots button[aria-current="true"]::after { background: var(--accent); }
+.dots button[aria-current="true"]::after { background: var(--green); }
 .dots button:focus-visible { outline: 2px solid #fff; border-radius: 50%; }
 .caption { margin: 0; padding: 0 16px 10px; text-align: center; color: #c9c4be; font-size: 14px; min-height: 31px; }
 .project .body { padding: 18px 16px 16px; }

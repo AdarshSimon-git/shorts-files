@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Free design files</title>
-<meta name="description" content="Free print files, sticker sheets and apps from my YouTube Shorts.">
-<meta name="theme-color" content="#d9601c">
+<title>OpenSource ENG · Free design files</title>
+<meta name="description" content="Free CAD, print files and apps from the OpenSource ENG YouTube Shorts.">
+<meta name="theme-color" content="#14532d">
+<meta property="og:title" content="OpenSource ENG · Free design files">
+<meta property="og:description" content="Free CAD, print files and apps from the OpenSource ENG YouTube Shorts.">
+<meta property="og:image" content="https://files.opensourceeng.com/img/spacemouse-photo.jpg">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d9601c'/%3E%3Cpath d='M16 8v12m-5-5 5 5 5-5M10 24h12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 </head>
 <body>
 <main>
+  <header class="brand">
+    <img src="img/logo.png" alt="OpenSource ENG" width="270" height="360">
+  </header>
   <h1 id="title">Free design files</h1>
   <p class="intro" id="intro"></p>
   <div id="projects"><p class="status">Loading the files…</p></div>
@@ -18,11 +25,22 @@
 </main>
 <script src="site.js"></script>
 <script>
+// One download row: a placeholder until GitHub answers, then a link straight to the file.
+function row(box, label, note) {
+  const b = el('span', { class: 'btn off', text: '…' });
+  box.append(el('div', { class: 'file' }, el('div', { class: 'info' }, el('div', { class: 'name', text: label }), el('div', { class: 'note', text: note })), b));
+  return b;
+}
+function link(b, url, name, label, bytes) {
+  b.replaceWith(el('a', { class: 'btn', href: url, download: name, rel: 'noopener', 'aria-label': 'Download ' + label + (bytes ? ', ' + size(bytes) : '') },
+                   'Download', bytes ? el('small', { text: size(bytes) }) : null));
+}
+
 (async function () {
   const box = document.getElementById('projects');
   let config;
   try { config = await loadProjects(); } catch (e) { box.textContent = 'The list of files could not be loaded. Please reload the page.'; return; }
-  document.getElementById('title').textContent = config.site.title; document.title = config.site.title;
+  document.getElementById('title').textContent = config.site.title;
   document.getElementById('intro').textContent = config.site.intro;
   box.textContent = '';
 
@@ -32,8 +50,9 @@
 
   for (const p of list) {
     const files = el('div');
+    let pics = gallery(p);
     const card = el('section', { class: 'project', id: p.id },
-      gallery(p),
+      pics,
       el('div', { class: 'body' },
         el('h2', { text: p.title }),
         el('p', { class: 'summary', text: p.summary }),
@@ -42,25 +61,30 @@
         p.steps && p.steps.length ? el('details', null, el('summary', { text: 'How to make it' }), el('ol', null, ...p.steps.map(s => el('li', { text: s })))) : null));
     box.append(card);
 
-    const buttons = p.files.map(f => {
-      const b = el('span', { class: 'btn off', text: '…' });
-      files.append(el('div', { class: 'file' }, el('div', { class: 'info' }, el('div', { class: 'name', text: f.label }), el('div', { class: 'note', text: f.note })), b));
-      return [f, b];
-    });
+    // Files named in projects.json, in their order.
+    const named = (p.files || []).map(f => [f, row(files, f.label, f.note)]);
     loadRelease(p.repo, p.tag).then(r => {
-      for (const [f, b] of buttons) {
+      for (const [f, b] of named) {
         const a = r.assets && r.assets[f.name];
-        if (!a) { b.textContent = 'Coming soon'; continue; }
-        const link = el('a', { class: 'btn', href: a.url, download: f.name, rel: 'noopener', 'aria-label': 'Download ' + f.label + ', ' + size(a.size) },
-                        'Download', el('small', { text: size(a.size) }));
-        b.replaceWith(link);
+        if (a) link(b, a.url, f.name, f.label, a.size); else b.textContent = 'Coming soon';
       }
     }).catch(() => {
       // GitHub's API is down or limiting this visitor: the files can still be downloaded from the release's fixed address.
-      for (const [f, b] of buttons) {
-        b.replaceWith(el('a', { class: 'btn', href: 'https://github.com/' + p.repo + '/releases/download/' + encodeURIComponent(p.tag) + '/' + encodeURIComponent(f.name), rel: 'noopener', text: 'Download' }));
-      }
+      for (const [f, b] of named) link(b, 'https://github.com/' + p.repo + '/releases/download/' + encodeURIComponent(p.tag) + '/' + encodeURIComponent(f.name), f.name, f.label);
     });
+
+    // Everything uploaded to the project's upload release.
+    if (p.upload) {
+      const wait = el('p', { class: 'status', text: 'Loading more files…' }); files.append(wait);
+      loadRelease(p.upload.repo, p.upload.tag).then(r => {
+        wait.remove();
+        const all = (r.list || []).filter(a => !(p.files || []).some(f => f.name === a.name));
+        for (const a of all.filter(a => !isImage(a.name))) link(row(files, prettyName(a.name), fileKind(a.name)), a.url, a.name, prettyName(a.name), a.size);
+        const images = all.filter(a => isImage(a.name));
+        if (images.length) { const g = gallery(p, images); if (pics) pics.replaceWith(g); else card.prepend(g); pics = g; }
+        if (!all.length && !(p.files || []).length) files.append(el('p', { class: 'status', text: 'Files coming soon.' }));
+      }).catch(() => { wait.textContent = 'More files are on GitHub: '; wait.append(el('a', { href: 'https://github.com/' + p.upload.repo + '/releases/tag/' + encodeURIComponent(p.upload.tag), text: 'open the release' })); });
+    }
   }
   if (first) { const t = document.getElementById(first); if (t) t.scrollIntoView(); }
 })();

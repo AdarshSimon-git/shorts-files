@@ -1,30 +1,20 @@
 {
   "site": {
     "title": "Free design files",
-    "intro": "Everything from my YouTube Shorts: print files, sticker sheets and apps. Free to download."
+    "intro": "CAD, print files and apps from my YouTube Shorts. Free to download."
   },
   "projects": [
     {
       "id": "ball-mouse",
-      "title": "3D mouse with no electronics",
-      "summary": "A 3D-printed ball with 12 paper stickers. A phone camera reads the stickers and turns the ball into a 3D mouse for CAD.",
+      "title": "SpaceMouse with no electronics",
+      "summary": "A 3D-printed ball with 12 paper stickers. Hold it in your hand: a phone camera reads the stickers and turns the ball into a 3D mouse for CAD.",
       "repo": "AdarshSimon-git/shorts-files",
       "tag": "ball-mouse-v1",
       "files": [
         {
-          "name": "ball.stl",
-          "label": "Ball",
+          "name": "spacemouseV1.stl",
+          "label": "SpaceMouse V1 ball",
           "note": "60 mm across. Print it on one of its flats."
-        },
-        {
-          "name": "ball_no_hole.stl",
-          "label": "Ball to hold in your hand",
-          "note": "Same ball with no stick hole. Print it on one of its flats."
-        },
-        {
-          "name": "stick.stl",
-          "label": "Stick",
-          "note": "110 mm handle. Print it flat side down."
         },
         {
           "name": "stickers_A4.pdf",
@@ -33,28 +23,23 @@
         }
       ],
       "steps": [
-        "Print the ball and the stick, or just the ball to hold in your hand. Any colour works, but a light ball makes the stickers easier to read.",
+        "Print the ball. Any colour works, but a light ball makes the stickers easier to read.",
         "Print the sticker sheet at 100% (actual size). Measure the black bar: it must be exactly 100 mm.",
         "Cut each sticker on its thin grey line, keeping the white border.",
         "Stick each one in the flat with the same number, with the side marked \"this side up\" towards the engraved arrow.",
-        "Push the stick into the hole. The hand-held ball needs no stick: hold it so your fingers cover as few stickers as you can."
+        "Hold the ball with your fingertips, covering as few stickers as you can."
       ],
       "later": "The tracking app isn't public yet. It's coming soon.",
       "images": [
         {
-          "src": "img/ball.png",
-          "alt": "The ball, with a hole for the stick",
-          "caption": "Ball with a stick"
+          "src": "img/spacemouse-photo.jpg",
+          "alt": "The printed SpaceMouse ball held over a cutting mat",
+          "caption": "The printed ball"
         },
         {
-          "src": "img/ball_no_hole.png",
-          "alt": "The ball without the stick hole",
-          "caption": "Ball to hold in your hand"
-        },
-        {
-          "src": "img/stick.png",
-          "alt": "The stick",
-          "caption": "Stick"
+          "src": "img/spacemouseV1.png",
+          "alt": "3D view of the SpaceMouse V1 ball",
+          "caption": "SpaceMouse V1"
         }
       ]
     },
@@ -72,12 +57,17 @@
         }
       ],
       "steps": [
-        "Open the download on your Android phone.",
-        "If asked, allow your browser or Files app to install unknown apps, then tap Install.",
-        "Make a knob about 25 mm across with a small diametrically magnetised magnet in its centre. A 5 mm magnet works."
+        "Print the knob parts.",
+        "Fit the bearing and glue a 5 mm diametrically magnetised magnet in the centre of the knob.",
+        "Install the app: open the download on your Android phone. If asked, allow your browser or Files app to install unknown apps, then tap Install.",
+        "Put the knob on the screen and follow the app to place the ring and calibrate."
       ],
       "later": "",
-      "images": []
+      "images": [],
+      "upload": {
+        "repo": "AdarshSimon-git/shorts-files",
+        "tag": "knob-v1"
+      }
     }
   ]
 }
