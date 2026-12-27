@@ -40,7 +40,7 @@ To change a picture, put the file in `img/` (a photo of the real print works wel
 ]
 ```
 
-- Pictures show at 4:3, letterboxed on a dark background, so any shape works. Around 1200 px wide is plenty; keep photos under about 300 KB so the page stays quick on mobile data.
+- Pictures fill a square frame with no borders, so crop the edges of a non-square picture; keep the subject in the middle. Around 1200 px wide is plenty; keep photos under about 300 KB so the page stays quick on mobile data.
 - `alt` describes the picture for screen readers. `caption` is optional.
 - An empty list shows no picture.
 

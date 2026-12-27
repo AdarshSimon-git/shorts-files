@@ -69,7 +69,13 @@
         "Put the knob on the screen and follow the app to place the ring and calibrate."
       ],
       "later": "",
-      "images": [],
+      "images": [
+        {
+          "src": "img/cover.png",
+          "alt": "The printed knob on a phone screen showing 16.5 degrees",
+          "caption": "The knob on the phone"
+        }
+      ],
       "upload": {
         "repo": "AdarshSimon-git/shorts-files",
         "tag": "knob-v1"
