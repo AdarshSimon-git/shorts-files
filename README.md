@@ -1,5 +1,7 @@
 # Free design files
 
+Live at https://files.opensourceeng.com (the `files` CNAME record in Squarespace DNS points to adarshsimon-git.github.io; the `CNAME` file here tells GitHub Pages the address).
+
 A download page for the files from my YouTube Shorts, easy to use on a phone. It's front end only.
 
 - Every file is stored in a **GitHub release**. The Download buttons link straight to it, so the file goes from GitHub to the visitor's device.
