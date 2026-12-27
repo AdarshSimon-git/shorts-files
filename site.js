@@ -34,6 +34,32 @@ function size(bytes) {
   return (bytes / 1048576).toFixed(1) + ' MB';
 }
 
+// The project's pictures, set in projects.json as "images": [{ "src", "alt", "caption" }], in the order shown.
+// One picture is shown on its own; several can be swiped through, or changed with the dots.
+function gallery(p) {
+  let pics = p.images || (p.image ? [{ src: p.image, alt: p.title }] : []);
+  pics = pics.filter(i => i && i.src);
+  if (!pics.length) return null;
+  const strip = el('div', { class: 'slides', tabindex: 0, 'aria-label': p.title + ' pictures' });
+  const caption = el('p', { class: 'caption' });
+  const dots = el('div', { class: 'dots' });
+  pics.forEach((pic, n) => {
+    strip.append(el('figure', null, el('img', { src: pic.src, alt: pic.alt || pic.caption || p.title, loading: n ? 'lazy' : 'eager', decoding: 'async', draggable: 'false' })));
+    if (pics.length > 1) {
+      const d = el('button', { type: 'button', 'aria-label': 'Picture ' + (n + 1) + ' of ' + pics.length });
+      d.onclick = () => strip.scrollTo({ left: n * strip.clientWidth, behavior: 'smooth' });
+      dots.append(d);
+    }
+  });
+  const show = n => {
+    caption.textContent = pics[n].caption || '';
+    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === n ? 'true' : 'false'));
+  };
+  strip.addEventListener('scroll', () => show(Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth))), { passive: true });
+  show(0);
+  return el('div', { class: 'gallery' }, strip, pics.length > 1 ? dots : null, pics.some(i => i.caption) ? caption : null);
+}
+
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const k in attrs || {}) {

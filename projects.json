@@ -8,39 +8,76 @@
       "id": "ball-mouse",
       "title": "3D mouse with no electronics",
       "summary": "A 3D-printed ball with 12 paper stickers. A phone camera reads the stickers and turns the ball into a 3D mouse for CAD.",
-      "image": "img/ball.png",
       "repo": "AdarshSimon-git/shorts-files",
       "tag": "ball-mouse-v1",
       "files": [
-        { "name": "ball.stl", "label": "Ball", "note": "60 mm across. Print it on one of its flats." },
-        { "name": "stick.stl", "label": "Stick", "note": "110 mm handle. Print it flat side down." },
-        { "name": "stickers_A4.pdf", "label": "Sticker sheet", "note": "A4. Print at 100% / actual size." }
+        {
+          "name": "ball.stl",
+          "label": "Ball",
+          "note": "60 mm across. Print it on one of its flats."
+        },
+        {
+          "name": "ball_no_hole.stl",
+          "label": "Ball to hold in your hand",
+          "note": "Same ball with no stick hole. Print it on one of its flats."
+        },
+        {
+          "name": "stick.stl",
+          "label": "Stick",
+          "note": "110 mm handle. Print it flat side down."
+        },
+        {
+          "name": "stickers_A4.pdf",
+          "label": "Sticker sheet",
+          "note": "A4. Print at 100% / actual size."
+        }
       ],
       "steps": [
-        "Print the ball and the stick. Any colour works, but a light ball makes the stickers easier to read.",
+        "Print the ball and the stick, or just the ball to hold in your hand. Any colour works, but a light ball makes the stickers easier to read.",
         "Print the sticker sheet at 100% (actual size). Measure the black bar: it must be exactly 100 mm.",
         "Cut each sticker on its thin grey line, keeping the white border.",
         "Stick each one in the flat with the same number, with the side marked \"this side up\" towards the engraved arrow.",
-        "Push the stick into the hole."
+        "Push the stick into the hole. The hand-held ball needs no stick: hold it so your fingers cover as few stickers as you can."
       ],
-      "later": "The tracking app isn't public yet. It's coming soon."
+      "later": "The tracking app isn't public yet. It's coming soon.",
+      "images": [
+        {
+          "src": "img/ball.png",
+          "alt": "The ball, with a hole for the stick",
+          "caption": "Ball with a stick"
+        },
+        {
+          "src": "img/ball_no_hole.png",
+          "alt": "The ball without the stick hole",
+          "caption": "Ball to hold in your hand"
+        },
+        {
+          "src": "img/stick.png",
+          "alt": "The stick",
+          "caption": "Stick"
+        }
+      ]
     },
     {
       "id": "knob-gauge",
       "title": "Phone knob with no electronics",
       "summary": "A 3D-printed knob with a magnet inside. Put it on your phone's screen and the app shows how far you turn it, using the phone's compass sensor.",
-      "image": "",
       "repo": "AdarshSimon-git/knob-gauge",
       "tag": "v1.0",
       "files": [
-        { "name": "KnobGauge.apk", "label": "Knob Gauge app", "note": "Android 5.0 or newer. Your phone needs a compass." }
+        {
+          "name": "KnobGauge.apk",
+          "label": "Knob Gauge app",
+          "note": "Android 5.0 or newer. Your phone needs a compass."
+        }
       ],
       "steps": [
         "Open the download on your Android phone.",
         "If asked, allow your browser or Files app to install unknown apps, then tap Install.",
         "Make a knob about 25 mm across with a small diametrically magnetised magnet in its centre. A 5 mm magnet works."
       ],
-      "later": ""
+      "later": "",
+      "images": []
     }
   ]
 }

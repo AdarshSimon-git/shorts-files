@@ -22,7 +22,17 @@ p { margin: 0 0 12px; }
 a { color: var(--accent); }
 
 .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 20px; overflow: hidden; }
-.project img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #15181c; }
+.gallery { background: #15181c; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+.slides figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+.slides img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; user-select: none; }
+.dots { display: flex; justify-content: center; gap: 2px; padding: 2px 0 0; }
+.dots button { width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.dots button::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #5d646b; }
+.dots button[aria-current="true"]::after { background: var(--accent); }
+.dots button:focus-visible { outline: 2px solid #fff; border-radius: 50%; }
+.caption { margin: 0; padding: 0 16px 10px; text-align: center; color: #c9c4be; font-size: 14px; min-height: 31px; }
 .project .body { padding: 18px 16px 16px; }
 .summary { color: var(--muted); }
 

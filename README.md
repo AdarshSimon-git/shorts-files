@@ -17,6 +17,21 @@ A new tag starts counting from zero, so keep the old release up to keep its coun
 
 ## Pictures
 
+Each project's pictures are the `images` list in `projects.json`, shown in that order. Visitors swipe through them on a phone, or tap the dots.
+
+To change a picture, put the file in `img/` (a photo of the real print works well) and point `src` at it:
+
+```json
+"images": [
+  { "src": "img/ball-photo.jpg", "alt": "The printed ball in my hand", "caption": "The real thing" },
+  { "src": "img/ball.png", "alt": "The ball model", "caption": "Ball with a stick" }
+]
+```
+
+- Pictures show at 4:3, letterboxed on a dark background, so any shape works. Around 1200 px wide is plenty; keep photos under about 300 KB so the page stays quick on mobile data.
+- `alt` describes the picture for screen readers. `caption` is optional.
+- An empty list shows no picture.
+
 `tools/thumbs.py` draws a preview picture of an STL (needs numpy and opencv-python):
 `python tools/thumbs.py ../camera-ball-mouse/ball.stl img/ball.png`
 

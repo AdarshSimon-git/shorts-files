@@ -33,7 +33,7 @@
   for (const p of list) {
     const files = el('div');
     const card = el('section', { class: 'project', id: p.id },
-      p.image ? el('img', { src: p.image, alt: p.title, loading: 'lazy', width: 720, height: 450 }) : null,
+      gallery(p),
       el('div', { class: 'body' },
         el('h2', { text: p.title }),
         el('p', { class: 'summary', text: p.summary }),
