@@ -29,7 +29,7 @@ The site picks them up within 10 minutes (sooner for a new visitor).
 
 ## Pictures
 
-Each project's pictures are the `images` list in `projects.json`, shown in that order. Visitors swipe through them on a phone, or tap the dots.
+Each project's pictures are the `images` list in `projects.json`, shown in that order. Visitors swipe through them (or drag with a mouse, or tap the arrows on the sides). No captions are shown.
 
 To change a picture, put the file in `img/` (a photo of the real print works well) and point `src` at it:
 
@@ -41,7 +41,7 @@ To change a picture, put the file in `img/` (a photo of the real print works wel
 ```
 
 - Pictures fill a square frame with no borders, so crop the edges of a non-square picture; keep the subject in the middle. Around 1200 px wide is plenty; keep photos under about 300 KB so the page stays quick on mobile data.
-- `alt` describes the picture for screen readers. `caption` is optional.
+- `alt` describes the picture for screen readers. `caption` is optional and only used when `alt` is missing.
 - An empty list shows no picture.
 
 `tools/thumbs.py` draws a preview picture of an STL (needs numpy and opencv-python):

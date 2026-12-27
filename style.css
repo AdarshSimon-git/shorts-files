@@ -27,17 +27,18 @@ h1 { text-align: center; }
 .intro { text-align: center; }
 
 .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 20px; overflow: hidden; }
-.gallery { background: #15181c; }
-.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gallery { background: #15181c; position: relative; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 .slides::-webkit-scrollbar { display: none; }
+.slides.dragging { scroll-snap-type: none; cursor: grabbing; }
+.slides.many { cursor: grab; }
 .slides figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
-.slides img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; user-select: none; }
-.dots { display: flex; justify-content: center; gap: 2px; padding: 2px 0 0; }
-.dots button { width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-.dots button::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #5d646b; }
-.dots button[aria-current="true"]::after { background: var(--green); }
-.dots button:focus-visible { outline: 2px solid #fff; border-radius: 50%; }
-.caption { margin: 0; padding: 0 16px 10px; text-align: center; color: #c9c4be; font-size: 14px; min-height: 31px; }
+.slides img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; padding: 0;
+         background: rgba(0, 0, 0, .38); color: #fff; font-size: 26px; line-height: 44px; cursor: pointer; transition: opacity .2s; }
+.arrow.prev { left: 8px; } .arrow.next { right: 8px; }
+.arrow[hidden] { display: block; opacity: 0; pointer-events: none; }
+.arrow:focus-visible { outline: 2px solid #fff; }
 .project .body { padding: 18px 16px 16px; }
 .summary { color: var(--muted); }
 

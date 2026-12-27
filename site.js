@@ -56,29 +56,38 @@ function fileKind(file) {
 }
 
 // The project's pictures, set in projects.json as "images": [{ "src", "alt", "caption" }], in the order shown,
-// followed by any pictures in its upload release. Several can be swiped through, or changed with the dots.
+// followed by any pictures in its upload release. Several can be swiped through.
 function gallery(p, uploaded) {
   let pics = p.images || (p.image ? [{ src: p.image, alt: p.title }] : []);
   pics = pics.filter(i => i && i.src).concat((uploaded || []).map(a => ({ src: a.url, alt: prettyName(a.name), caption: prettyName(a.name) })));
   if (!pics.length) return null;
-  const strip = el('div', { class: 'slides', tabindex: 0, 'aria-label': p.title + ' pictures' });
-  const caption = el('p', { class: 'caption' });
-  const dots = el('div', { class: 'dots' });
-  pics.forEach((pic, n) => {
-    strip.append(el('figure', null, el('img', { src: pic.src, alt: pic.alt || pic.caption || p.title, loading: n ? 'lazy' : 'eager', decoding: 'async', draggable: 'false' })));
-    if (pics.length > 1) {
-      const d = el('button', { type: 'button', 'aria-label': 'Picture ' + (n + 1) + ' of ' + pics.length });
-      d.onclick = () => strip.scrollTo({ left: n * strip.clientWidth, behavior: 'smooth' });
-      dots.append(d);
-    }
+  const strip = el('div', { class: 'slides' + (pics.length > 1 ? ' many' : ''), tabindex: 0, 'aria-label': p.title + ' pictures' });
+  pics.forEach((pic, n) => strip.append(el('figure', null, el('img', { src: pic.src, alt: pic.alt || pic.caption || p.title, loading: n ? 'lazy' : 'eager', decoding: 'async', draggable: 'false' }))));
+  if (pics.length < 2) return el('div', { class: 'gallery' }, strip);
+
+  // Swipe with a finger (the browser's own scrolling), drag with a mouse, tap the arrows, or use the arrow keys.
+  const at = () => Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+  const go = n => strip.scrollTo({ left: Math.max(0, Math.min(pics.length - 1, n)) * strip.clientWidth, behavior: 'smooth' });
+  const prev = el('button', { type: 'button', class: 'arrow prev', 'aria-label': 'Previous picture', text: '\u2039' });
+  const next = el('button', { type: 'button', class: 'arrow next', 'aria-label': 'Next picture', text: '\u203a' });
+  prev.onclick = () => go(at() - 1); next.onclick = () => go(at() + 1);
+  const update = () => { const n = at(); prev.hidden = n === 0; next.hidden = n === pics.length - 1; };
+  strip.addEventListener('scroll', update, { passive: true }); update();
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); } });
+
+  let drag = null;
+  strip.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: strip.scrollLeft, start: at() }; strip.setPointerCapture(e.pointerId); strip.classList.add('dragging');
   });
-  const show = n => {
-    caption.textContent = pics[n].caption || '';
-    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === n ? 'true' : 'false'));
+  strip.addEventListener('pointermove', e => { if (drag) strip.scrollLeft = drag.left - (e.clientX - drag.x); });
+  const end = e => {
+    if (!drag) return;
+    const moved = e.clientX - drag.x, n = Math.abs(moved) > strip.clientWidth * 0.15 ? drag.start - Math.sign(moved) : drag.start;
+    drag = null; strip.classList.remove('dragging'); go(n);
   };
-  strip.addEventListener('scroll', () => show(Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth))), { passive: true });
-  show(0);
-  return el('div', { class: 'gallery' }, strip, pics.length > 1 ? dots : null, pics.some(i => i.caption) ? caption : null);
+  strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
+  return el('div', { class: 'gallery' }, strip, prev, next);
 }
 
 function el(tag, attrs, ...kids) {
