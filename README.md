@@ -1,4 +1,4 @@
-# Free design files
+# Design files
 
 Live at https://files.opensourceeng.com (the `files` CNAME record in Squarespace DNS points to adarshsimon-git.github.io; the `CNAME` file here tells GitHub Pages the address).
 
