@@ -7,10 +7,15 @@
     {
       "id": "ball-mouse",
       "title": "SpaceMouse with no electronics",
-      "summary": "A 3D-printed ball with 12 paper stickers. Hold it in your hand: a phone camera reads the stickers and turns the ball into a 3D mouse for CAD.",
+      "summary": "A 3D-printed ball with 12 paper stickers. Hold it in front of your phone: the app reads the stickers with the camera and works as a Bluetooth 3D mouse for CAD.",
       "repo": "AdarshSimon-git/shorts-files",
       "tag": "ball-mouse-v1",
       "files": [
+        {
+          "name": "SpaceMouseTracker.apk",
+          "label": "SpaceMouse Tracker app",
+          "note": "Android 9 or newer. Pairs with your computer by Bluetooth, no PC software needed."
+        },
         {
           "name": "spacemouseV1.stl",
           "label": "SpaceMouse V1 ball",
@@ -27,9 +32,10 @@
         "Print the sticker sheet at 100% (actual size). Measure the black bar: it must be exactly 100 mm.",
         "Cut each sticker on its thin grey line, keeping the white border.",
         "Stick each one in the flat with the same number, with the side marked \"this side up\" towards the engraved arrow.",
-        "Hold the ball with your fingertips, covering as few stickers as you can."
+        "Hold the ball with your fingertips, covering as few stickers as you can.",
+        "Install the app: open the download on your Android phone. If asked, allow your browser or Files app to install unknown apps, then tap Install.",
+        "In the app, pair the phone with your computer over Bluetooth, then hold the ball in front of the camera (back or front) and turn it to rotate your model."
       ],
-      "later": "The tracking app isn't public yet. It's coming soon.",
       "images": [
         {
           "src": "img/spacemouse-photo.jpg",
